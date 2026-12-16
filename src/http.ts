@@ -109,8 +109,17 @@ export async function serveHttp(
   // addresses. The port comes from the bound socket, so MCP_HTTP_PORT=0 (let
   // the OS choose) is handled correctly instead of leaking a literal "0".
   let resourceUrl = '';
-  const resourceMetadataUrl = () =>
-    `${resourceUrl}/.well-known/oauth-protected-resource`;
+  // RFC 9728 section 3.1: the metadata for a resource with a path
+  // (e.g. https://host/mcp) lives at the origin's well-known path with the
+  // resource path appended (https://host/.well-known/oauth-protected-resource/mcp).
+  // This lets SPOTIFY_RESOURCE_URL name the exact MCP endpoint, as clients
+  // such as claude.ai require the resource to match the URL the user enters.
+  const resourceMetadataUrl = () => {
+    const parsed = URL.parse(resourceUrl);
+    if (!parsed) return `${resourceUrl}/.well-known/oauth-protected-resource`;
+    const path = parsed.pathname.replace(/\/+$/, '');
+    return `${parsed.origin}/.well-known/oauth-protected-resource${path}`;
+  };
 
   const server = createHttpServer((req, res) => {
     const url = URL.parse(req.url ?? '/', 'http://localhost');
@@ -122,7 +131,10 @@ export async function serveHttp(
     // Protected resource metadata (RFC 9728). Served unauthenticated and
     // without the loopback Host/Origin guards so external MCP clients can
     // discover the authorization server. Only present in auth mode.
-    if (url.pathname === '/.well-known/oauth-protected-resource') {
+    if (
+      url.pathname === '/.well-known/oauth-protected-resource' ||
+      url.pathname.startsWith('/.well-known/oauth-protected-resource/')
+    ) {
       if (!auth) {
         res.writeHead(404).end();
         return;

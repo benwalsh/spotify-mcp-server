@@ -1,0 +1,15 @@
+{
+  "_comment": "Tracks each playlist must contain. The Sync playlists workflow adds any that are missing, in this order, and never removes anything. Each track is a spotify:track URI; note is for people.",
+  "playlists": [
+    {
+      "name": "GIAF 2027 Big Top Acts",
+      "id": "57OtR6IeoVqnvWK66GgP1t",
+      "tracks": []
+    },
+    {
+      "name": "GIAF 2027 Our Weekend",
+      "id": "34nhRO3H5NDzkqjEKHvi4U",
+      "tracks": []
+    }
+  ]
+}

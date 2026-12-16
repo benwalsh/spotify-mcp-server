@@ -1,9 +1,0 @@
-account_id = "123456789012"
-region     = "eu-west-1"
-# Immutable subject form, as snath uses; plain "benwalsh/spotify-mcp-server" if the repository's
-# tokens use the default template (gh api repos/benwalsh/spotify-mcp-server/actions/oidc/customization/sub).
-github_repository = "benwalsh@14017/spotify-mcp-server@1499107739"
-# The tag the first Deploy to AWS run prints.
-image_tag = "first"
-# Empty on the first apply; then the mcp_url output.
-resource_url = ""

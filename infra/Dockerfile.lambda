@@ -1,8 +1,0 @@
-# The repository's Dockerfile, plus the AWS Lambda Web Adapter, which forwards each Lambda
-# invocation to the Node server as an ordinary HTTP request. Outside Lambda the adapter does nothing.
-#   docker build -t spotify-mcp-base .
-#   docker build --build-arg BASE=spotify-mcp-base -f infra/Dockerfile.lambda -t spotify-mcp-lambda .
-ARG BASE=spotify-mcp-base
-FROM public.ecr.aws/awsguru/aws-lambda-adapter:1.1.0 AS adapter
-FROM ${BASE}
-COPY --from=adapter /lambda-adapter /opt/extensions/lambda-adapter

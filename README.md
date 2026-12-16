@@ -40,7 +40,6 @@ Built by Marcel Marais · [Differentiated](https://differentiated.io) · [Linked
 ### Read Operations
 
 1. **searchSpotify**
-
    - **Description**: Search for tracks, albums, artists, or playlists on Spotify
    - **Parameters**:
      - `query` (string): The search term
@@ -51,14 +50,12 @@ Built by Marcel Marais · [Differentiated](https://differentiated.io) · [Linked
    - **Example**: `searchSpotify("bohemian rhapsody", "track", 10)`
 
 2. **getNowPlaying**
-
    - **Description**: Get information about the currently playing track on Spotify, including device and volume info
    - **Parameters**: None
    - **Returns**: Object containing track name, artist, album, playback progress, duration, playback state, device info, volume, and shuffle/repeat status
    - **Example**: `getNowPlaying()`
 
 3. **getMyPlaylists**
-
    - **Description**: Get a list of the current user's playlists on Spotify
    - **Parameters**:
      - `limit` (number, optional): Maximum number of playlists to return (default: 20)
@@ -67,7 +64,6 @@ Built by Marcel Marais · [Differentiated](https://differentiated.io) · [Linked
    - **Example**: `getMyPlaylists(10, 0)`
 
 4. **getPlaylistTracks**
-
    - **Description**: Get a list of tracks in a specific Spotify playlist
    - **Parameters**:
      - `playlistId` (string): The Spotify ID of the playlist
@@ -77,7 +73,6 @@ Built by Marcel Marais · [Differentiated](https://differentiated.io) · [Linked
    - **Example**: `getPlaylistTracks("37i9dQZEVXcJZyENOWUFo7")`
 
 5. **getRecentlyPlayed**
-
    - **Description**: Retrieves a list of recently played tracks from Spotify.
    - **Parameters**:
      - `limit` (number, optional): A number specifying the maximum number of tracks to return.
@@ -85,7 +80,6 @@ Built by Marcel Marais · [Differentiated](https://differentiated.io) · [Linked
    - **Example**: `getRecentlyPlayed({ limit: 10 })`
 
 6. **getUsersSavedTracks**
-
    - **Description**: Get a list of tracks saved in the user's "Liked Songs" library
    - **Parameters**:
      - `limit` (number, optional): Maximum number of tracks to return (1-50, default: 50)
@@ -94,7 +88,6 @@ Built by Marcel Marais · [Differentiated](https://differentiated.io) · [Linked
    - **Example**: `getUsersSavedTracks({ limit: 20, offset: 0 })`
 
 7. **getQueue**
-
    - **Description**: Get the currently playing track and upcoming items in the Spotify queue
    - **Parameters**:
      - `limit` (number, optional): Maximum number of upcoming items to show (1-50, default: 10)
@@ -102,14 +95,12 @@ Built by Marcel Marais · [Differentiated](https://differentiated.io) · [Linked
    - **Example**: `getQueue({ limit: 20 })`
 
 8. **getAvailableDevices**
-
    - **Description**: Get information about the user's available Spotify Connect devices
    - **Parameters**: None
    - **Returns**: List of available devices with name, type, active status, volume, and device ID
    - **Example**: `getAvailableDevices()`
 
 9. **removeUsersSavedTracks**
-
    - **Description**: Remove one or more tracks from the user's "Liked Songs" library (max 40 per request)
    - **Parameters**:
      - `trackIds` (array): Array of Spotify track IDs to remove (max 40)
@@ -117,7 +108,6 @@ Built by Marcel Marais · [Differentiated](https://differentiated.io) · [Linked
    - **Example**: `removeUsersSavedTracks({ trackIds: ["4iV5W9uYEdYUVa79Axb7Rh", "1301WleyT98MSxVHPZCA6M"] })`
 
 10. **getFollowedArtists**
-
     - **Description**: Get the artists the current user follows
     - **Parameters**:
       - `limit` (number, optional): Maximum number of artists to return (1-50, default: 20)
@@ -125,11 +115,9 @@ Built by Marcel Marais · [Differentiated](https://differentiated.io) · [Linked
     - **Returns**: Formatted list of followed artists with names and IDs (plus popularity and genres when Spotify provides them), and a cursor for the next page when more remain
     - **Example**: `getFollowedArtists({ limit: 50 })`
 
-
 ### Play / Create Operations
 
 1. **playMusic**
-
    - **Description**: Start playing a track, album, artist, or playlist on Spotify
    - **Parameters**:
      - `uri` (string, optional): Spotify URI of the item to play (overrides type and id)
@@ -141,7 +129,6 @@ Built by Marcel Marais · [Differentiated](https://differentiated.io) · [Linked
    - **Alternative**: `playMusic({ type: "track", id: "6rqhFgbbKwnb9MLmUQDhG6" })`
 
 2. **pausePlayback**
-
    - **Description**: Pause the currently playing track on Spotify
    - **Parameters**:
      - `deviceId` (string, optional): ID of the device to pause
@@ -149,7 +136,6 @@ Built by Marcel Marais · [Differentiated](https://differentiated.io) · [Linked
    - **Example**: `pausePlayback()`
 
 3. **resumePlayback**
-
    - **Description**: Resume Spotify playback on the active device
    - **Parameters**:
      - `deviceId` (string, optional): ID of the device to resume playback on
@@ -157,7 +143,6 @@ Built by Marcel Marais · [Differentiated](https://differentiated.io) · [Linked
    - **Example**: `resumePlayback()`
 
 4. **skipToNext**
-
    - **Description**: Skip to the next track in the current playback queue
    - **Parameters**:
      - `deviceId` (string, optional): ID of the device
@@ -165,7 +150,6 @@ Built by Marcel Marais · [Differentiated](https://differentiated.io) · [Linked
    - **Example**: `skipToNext()`
 
 5. **skipToPrevious**
-
    - **Description**: Skip to the previous track in the current playback queue
    - **Parameters**:
      - `deviceId` (string, optional): ID of the device
@@ -173,7 +157,6 @@ Built by Marcel Marais · [Differentiated](https://differentiated.io) · [Linked
    - **Example**: `skipToPrevious()`
 
 6. **createPlaylist**
-
    - **Description**: Create a new playlist on Spotify
    - **Parameters**:
      - `name` (string): Name for the new playlist
@@ -183,7 +166,6 @@ Built by Marcel Marais · [Differentiated](https://differentiated.io) · [Linked
    - **Example**: `createPlaylist({ name: "Workout Mix", description: "Songs to get pumped up", public: false })`
 
 7. **addTracksToPlaylist**
-
    - **Description**: Add tracks to an existing Spotify playlist
    - **Parameters**:
      - `playlistId` (string): ID of the playlist
@@ -193,7 +175,6 @@ Built by Marcel Marais · [Differentiated](https://differentiated.io) · [Linked
    - **Example**: `addTracksToPlaylist({ playlistId: "3cEYpjA9oz9GiPac4AsH4n", trackUris: ["spotify:track:4iV5W9uYEdYUVa79Axb7Rh"] })`
 
 8. **addToQueue**
-
    - **Description**: Adds items to the end of the playback queue, in order, without interrupting playback. Queues a list of tracks/episodes in one call, or expands an album or playlist into its tracks (Spotify's queue only accepts tracks and episodes, so artists aren't supported). Queues at most 100 items per call.
    - **Parameters**:
      - `trackIds` (array, optional): Spotify IDs or URIs to queue in order (max 100). Plain IDs are treated as tracks; use `spotify:episode:{id}` for episodes
@@ -208,7 +189,6 @@ Built by Marcel Marais · [Differentiated](https://differentiated.io) · [Linked
    - **Alternative**: `addToQueue({ uri: "spotify:playlist:3cEYpjA9oz9GiPac4AsH4n", limit: 20 })`
 
 9. **setVolume**
-
    - **Description**: Set the playback volume to a specific percentage (requires Spotify Premium)
    - **Parameters**:
      - `volumePercent` (number): The volume to set (0-100)
@@ -218,19 +198,17 @@ Built by Marcel Marais · [Differentiated](https://differentiated.io) · [Linked
 
 10. **adjustVolume**
 
-   - **Description**: Adjust the playback volume up or down by a relative amount (requires Spotify Premium)
-   - **Parameters**:
-     - `adjustment` (number): The amount to adjust volume by (-100 to 100). Positive values increase volume, negative values decrease it.
-     - `deviceId` (string, optional): ID of the device to adjust volume on
-   - **Returns**: Success status showing the volume change (e.g., "Volume increased from 50% to 60%")
-   - **Example**: `adjustVolume({ adjustment: 10 })` (increase by 10%)
-   - **Example**: `adjustVolume({ adjustment: -20 })` (decrease by 20%)
-
+- **Description**: Adjust the playback volume up or down by a relative amount (requires Spotify Premium)
+- **Parameters**:
+  - `adjustment` (number): The amount to adjust volume by (-100 to 100). Positive values increase volume, negative values decrease it.
+  - `deviceId` (string, optional): ID of the device to adjust volume on
+- **Returns**: Success status showing the volume change (e.g., "Volume increased from 50% to 60%")
+- **Example**: `adjustVolume({ adjustment: 10 })` (increase by 10%)
+- **Example**: `adjustVolume({ adjustment: -20 })` (decrease by 20%)
 
 ### Album Operations
 
 1. **getAlbums**
-
    - **Description**: Get detailed information about one or more albums by their Spotify IDs
    - **Parameters**:
      - `albumIds` (string|array): A single album ID or array of album IDs (max 20)
@@ -238,7 +216,6 @@ Built by Marcel Marais · [Differentiated](https://differentiated.io) · [Linked
    - **Example**: `getAlbums("4aawyAB9vmqN3uQ7FjRGTy")` or `getAlbums(["4aawyAB9vmqN3uQ7FjRGTy", "1DFixLWuPkv3KT3TnV35m3"])`
 
 2. **getAlbumTracks**
-
    - **Description**: Get tracks from a specific album with pagination support
    - **Parameters**:
      - `albumId` (string): The Spotify ID of the album
@@ -248,7 +225,6 @@ Built by Marcel Marais · [Differentiated](https://differentiated.io) · [Linked
    - **Example**: `getAlbumTracks("4aawyAB9vmqN3uQ7FjRGTy", 10, 0)`
 
 3. **saveOrRemoveAlbumForUser**
-
    - **Description**: Save or remove albums from the user's "Your Music" library
    - **Parameters**:
      - `albumIds` (array): Array of Spotify album IDs (max 20)
@@ -257,7 +233,6 @@ Built by Marcel Marais · [Differentiated](https://differentiated.io) · [Linked
    - **Example**: `saveOrRemoveAlbumForUser(["4aawyAB9vmqN3uQ7FjRGTy"], "save")`
 
 4. **checkUsersSavedAlbums**
-
    - **Description**: Check if albums are saved in the user's "Your Music" library
    - **Parameters**:
      - `albumIds` (array): Array of Spotify album IDs to check (max 20)
@@ -267,7 +242,6 @@ Built by Marcel Marais · [Differentiated](https://differentiated.io) · [Linked
 ### Playlist Operations
 
 1. **getPlaylist**
-
    - **Description**: Get details of a specific Spotify playlist including tracks count, description and owner
    - **Parameters**:
      - `playlistId` (string): The Spotify ID of the playlist
@@ -275,7 +249,6 @@ Built by Marcel Marais · [Differentiated](https://differentiated.io) · [Linked
    - **Example**: `getPlaylist({ playlistId: "37i9dQZEVXcJZyENOWUFo7" })`
 
 2. **updatePlaylist**
-
    - **Description**: Update the details of a Spotify playlist (name, description, public/private, collaborative)
    - **Parameters**:
      - `playlistId` (string): The Spotify ID of the playlist
@@ -287,7 +260,6 @@ Built by Marcel Marais · [Differentiated](https://differentiated.io) · [Linked
    - **Example**: `updatePlaylist({ playlistId: "3cEYpjA9oz9GiPac4AsH4n", name: "New Name", public: true })`
 
 3. **removeTracksFromPlaylist**
-
    - **Description**: Remove one or more tracks from a Spotify playlist (max 100 tracks per request)
    - **Parameters**:
      - `playlistId` (string): The Spotify ID of the playlist
@@ -297,7 +269,6 @@ Built by Marcel Marais · [Differentiated](https://differentiated.io) · [Linked
    - **Example**: `removeTracksFromPlaylist({ playlistId: "3cEYpjA9oz9GiPac4AsH4n", trackIds: ["4iV5W9uYEdYUVa79Axb7Rh"] })`
 
 4. **reorderPlaylistItems**
-
    - **Description**: Reorder a range of tracks within a Spotify playlist by moving them to a new position
    - **Parameters**:
      - `playlistId` (string): The Spotify ID of the playlist
@@ -449,16 +420,16 @@ MCP_TRANSPORT=http MCP_HTTP_PORT=3000 MCP_AUTH=spotify node path/to/spotify-mcp-
 - `POST /mcp` without an `Authorization: Bearer` header returns `401` with a `WWW-Authenticate` challenge pointing at `/.well-known/oauth-protected-resource`.
 - That metadata document advertises `https://accounts.spotify.com` as the authorization server (plus the full required scope set under `scopes_supported`), so clients with OAuth support (e.g. MCPHub) discover Spotify, run the authorization-code flow in the browser, and reconnect with the issued access token.
 - The Bearer token is used **per request** as the Spotify access token and is never written to `spotify-config.json` — no `npm run auth`, no stored refresh token, no token-refresh timer. Token rotation by the client is handled transparently.
-- On the first request of each new token (i.e. on rotation) the server validates it against Spotify (`GET /me`) and memoises the result. If Spotify rejects the token the server answers `401` with `WWW-Authenticate: Bearer error="invalid_token"`, so the client knows to reauthorise. A token is **not trusted forever**: if Spotify later 401s a tool call with an already-validated token (expiry or revocation), the server evicts it from the validation memo, and the next request re-runs the `/me` ping instead of reusing the stale result. Spotify issues opaque tokens (no JWKS, no public introspection endpoint), so the `/me` ping is the strongest validation possible without the client secret — it proves the token works with Spotify, but cannot verify the token was issued for *this* app (that would require the client secret, which this mode deliberately does not hold).
+- On the first request of each new token (i.e. on rotation) the server validates it against Spotify (`GET /me`) and memoises the result. If Spotify rejects the token the server answers `401` with `WWW-Authenticate: Bearer error="invalid_token"`, so the client knows to reauthorise. A token is **not trusted forever**: if Spotify later 401s a tool call with an already-validated token (expiry or revocation), the server evicts it from the validation memo, and the next request re-runs the `/me` ping instead of reusing the stale result. Spotify issues opaque tokens (no JWKS, no public introspection endpoint), so the `/me` ping is the strongest validation possible without the client secret — it proves the token works with Spotify, but cannot verify the token was issued for _this_ app (that would require the client secret, which this mode deliberately does not hold).
 - `spotify-config.json` is not required in this mode. stdio mode is unchanged and still uses the config file.
 
 Environment variables:
 
-| Variable | Default | Purpose |
-| --- | --- | --- |
-| `MCP_AUTH` | unset (stdio/config-file mode) | `spotify` enables Bearer-token auth on the HTTP transport |
-| `SPOTIFY_RESOURCE_URL` | derived from bind host/port | `resource` value in the protected-resource metadata. Set this to the public URL the MCP client uses when the server is reachable under a different address (reverse proxy, Docker port mapping). |
-| `SPOTIFY_AUTHORIZATION_SERVERS` | `https://accounts.spotify.com` | Comma-separated list of authorization server URLs in the metadata. |
+| Variable                        | Default                        | Purpose                                                                                                                                                                                          |
+| ------------------------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `MCP_AUTH`                      | unset (stdio/config-file mode) | `spotify` enables Bearer-token auth on the HTTP transport                                                                                                                                        |
+| `SPOTIFY_RESOURCE_URL`          | derived from bind host/port    | `resource` value in the protected-resource metadata. Set this to the public URL the MCP client uses when the server is reachable under a different address (reverse proxy, Docker port mapping). |
+| `SPOTIFY_AUTHORIZATION_SERVERS` | `https://accounts.spotify.com` | Comma-separated list of authorization server URLs in the metadata.                                                                                                                               |
 
 **One-time Spotify app setup** (same dashboard as for the other flows): add the redirect URI your MCP client uses for callbacks (e.g. `http://127.0.0.1:3000/oauth/callback` for a local MCPHub dashboard — Spotify rejects `localhost` redirect URIs for new apps, so use `127.0.0.1` or an HTTPS URL) and copy the **client ID** into the client's OAuth configuration. Spotify does not support dynamic client registration, so the client ID must be provided manually. The client secret is only needed by clients that exchange the code using `client_secret_basic`/`client_secret_post`.
 

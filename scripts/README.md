@@ -12,6 +12,7 @@ The playlists must belong to the Spotify account that signs in below.
 1. **Spotify app.** In the [developer dashboard](https://developer.spotify.com/dashboard), create an app
    (Web API) owned by your Premium account, with the redirect URI `http://127.0.0.1:8888/callback`.
 2. **Sign in once, on your own machine.** In this repository:
+
    ```bash
    cp spotify-config.example.json spotify-config.json   # gitignored
    # put the app's clientId and clientSecret in it; redirectUri http://127.0.0.1:8888/callback
@@ -19,6 +20,7 @@ The playlists must belong to the Spotify account that signs in below.
    npm run auth        # opens Spotify; writes accessToken and refreshToken into spotify-config.json
    ```
 3. **Secrets.** Straight from the file, so the values never pass through a terminal echo or a chat:
+
    ```bash
    R=benwalsh/spotify-mcp-server
    jq -r .clientId     spotify-config.json | gh secret set SPOTIFY_CLIENT_ID     -R $R

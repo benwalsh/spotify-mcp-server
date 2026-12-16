@@ -41,7 +41,10 @@ async function accessToken() {
       `Token refresh failed (${response.status} ${body.error ?? ''}). If it says invalid_grant, run npm run auth again and update SPOTIFY_REFRESH_TOKEN.`,
     );
   }
-  if (body.refresh_token && body.refresh_token !== process.env.SPOTIFY_REFRESH_TOKEN) {
+  if (
+    body.refresh_token &&
+    body.refresh_token !== process.env.SPOTIFY_REFRESH_TOKEN
+  ) {
     console.warn(
       '::warning::Spotify issued a new refresh token. The old one usually keeps working; if a later run fails with invalid_grant, run npm run auth again.',
     );
@@ -51,14 +54,17 @@ async function accessToken() {
 
 async function spotify(token, path, init = {}) {
   for (let attempt = 0; ; attempt++) {
-    const response = await fetch(path.startsWith('http') ? path : `${API}${path}`, {
-      ...init,
-      headers: {
-        Authorization: `Bearer ${token}`,
-        'Content-Type': 'application/json',
-        ...init.headers,
+    const response = await fetch(
+      path.startsWith('http') ? path : `${API}${path}`,
+      {
+        ...init,
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json',
+          ...init.headers,
+        },
       },
-    });
+    );
     if (response.status === 429 && attempt < 3) {
       const wait = Number(response.headers.get('retry-after') ?? '2');
       await new Promise((resolve) => setTimeout(resolve, wait * 1000));
@@ -66,7 +72,9 @@ async function spotify(token, path, init = {}) {
     }
     const text = await response.text();
     if (!response.ok) {
-      throw new Error(`${init.method ?? 'GET'} ${path}: ${response.status} ${text.slice(0, 300)}`);
+      throw new Error(
+        `${init.method ?? 'GET'} ${path}: ${response.status} ${text.slice(0, 300)}`,
+      );
     }
     return text ? JSON.parse(text) : {};
   }
@@ -91,10 +99,13 @@ function load() {
   const { playlists } = JSON.parse(readFileSync(file, 'utf8'));
   if (!Array.isArray(playlists)) throw new Error(`${file}: no playlists array`);
   for (const playlist of playlists) {
-    if (!PLAYLIST_ID.test(playlist.id ?? '')) throw new Error(`${file}: bad playlist id ${playlist.id}`);
+    if (!PLAYLIST_ID.test(playlist.id ?? ''))
+      throw new Error(`${file}: bad playlist id ${playlist.id}`);
     for (const track of playlist.tracks ?? []) {
       if (!TRACK_URI.test(track.uri ?? '')) {
-        throw new Error(`${file}: ${playlist.name}: bad track URI ${JSON.stringify(track.uri)}`);
+        throw new Error(
+          `${file}: ${playlist.name}: bad track URI ${JSON.stringify(track.uri)}`,
+        );
       }
     }
   }
@@ -118,14 +129,19 @@ for (const playlist of playlists) {
     for (let i = 0; i < missing.length; i += 100) {
       await spotify(token, `/playlists/${playlist.id}/items`, {
         method: 'POST',
-        body: JSON.stringify({ uris: missing.slice(i, i + 100).map(({ uri }) => uri) }),
+        body: JSON.stringify({
+          uris: missing.slice(i, i + 100).map(({ uri }) => uri),
+        }),
       });
     }
   }
 
   const verb = dryRun ? 'would add' : 'added';
-  console.log(`${playlist.name}: ${verb} ${missing.length}, already had ${have.size}`);
-  for (const track of missing) console.log(`  + ${track.uri} ${track.note ?? ''}`);
+  console.log(
+    `${playlist.name}: ${verb} ${missing.length}, already had ${have.size}`,
+  );
+  for (const track of missing)
+    console.log(`  + ${track.uri} ${track.note ?? ''}`);
   summary.push(
     `### ${playlist.name}\n${verb} ${missing.length}, already had ${have.size}\n` +
       missing.map((track) => `- ${track.note ?? track.uri}`).join('\n'),
